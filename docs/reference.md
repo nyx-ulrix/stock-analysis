@@ -1,5 +1,7 @@
 # Reference
 
+The CSV format and every function. For how the algorithms work and why, see [implementation.md](implementation.md).
+
 All modules live in `Scripts/` and import each other by module name, so run them with `Scripts/` on `sys.path` (running `python Scripts/main.py` does this).
 
 ## Data format
@@ -82,7 +84,7 @@ Cash left over from rounding to whole shares is carried forward. Each trade is r
 
 Returns `{"final_portfolio_value": float, "trades": list}`. With fewer than two days it returns the starting capital and no trades. `dates` defaults to `"Day 0"`, `"Day 1"`, ...
 
-This runs in O(n). Because it buys at the low and sells at the high with full knowledge of the future and no costs, it is an upper bound, not a strategy.
+This runs in O(n). It buys at the low and sells at the high with full knowledge of the future and no costs, so it is not a strategy. It is not the maximum possible profit either ([example](implementation.md#why-this-is-not-the-maximum)).
 
 ### `print_trading_summary(results) -> None`
 Prints initial capital, final value, total profit, % return and a table of every trade. Expects `results["initial_capital"]` to be set.

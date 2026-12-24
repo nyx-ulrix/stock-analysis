@@ -1,4 +1,4 @@
-# Guide: tutorials, how-tos, troubleshooting
+# Guide: tutorials, how-tos, development, troubleshooting
 
 ## Tutorials
 
@@ -70,6 +70,18 @@ python docs/make_media.py
 
 It answers the menus with a fixed script, captures the real console output and figures, and writes `docs/media/`. It takes about a minute.
 
+## Development
+
+There is no build step. Install matplotlib, edit a module in `Scripts/` and run the app.
+
+| Task | Command |
+|---|---|
+| Run the self-check | `python Scripts/test_analysis.py` |
+| Run without chart windows | Set `MPLBACKEND=Agg` first |
+| Script a whole session (macOS, Linux, Git Bash) | `printf '1\n1\nn\n' \| python Scripts/main.py` |
+
+Run the self-check before you commit. To add a fifth analysis, follow [the steps in the architecture guide](architecture.md#adding-an-analysis). Python writes compiled files to `Scripts/__pycache__`, and older ones are still tracked by Git, so leave them out of your commit.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
@@ -87,7 +99,7 @@ It answers the menus with a fixed script, captures the real console output and f
 ## FAQ
 
 **Is the max-profit result a real trading strategy?**
-No. It knows each day's low and the coming highs in advance and trades at those exact prices, with no fees, spreads or slippage. It is the upper bound on what any long-only trader could have made, which is why it reaches about $31 trillion from $1,000 on NVDA.
+No. It knows each day's low and the coming highs in advance and trades at those exact prices, with no fees, spreads or slippage. That is why it reaches about $31.5 trillion from $1,000 on NVDA. It isn't the highest possible figure either: [the greedy rule can miss better trades](implementation.md#why-this-is-not-the-maximum).
 
 **Why do the daily-returns and runs analyses both report streaks?**
 They count the same thing two ways: daily returns from the sign of each % change, the runs module from comparing consecutive closes. The test checks that they agree (650 up days, longest up streak 10, longest down streak 7 on NVDA).
