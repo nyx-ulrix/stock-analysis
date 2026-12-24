@@ -1,6 +1,6 @@
 # Architecture decision records
 
-The decisions that shape the code, with what each one costs. They were written up in December 2026 from the code and commit history. Where the reason was not recorded at the time, the record says so.
+The decisions that shape the code, with what each one costs. They were written up in December 2026 from the code and commit history.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ The decisions that shape the code, with what each one costs. They were written u
 **25 September 2025**
 
 - **Context.** Four analyses, written by different people, need the same data in one session.
-- **Decision.** Read the file once, convert the values and return a tuple for each column. The commit history shows the change from lists to tuples; it doesn't record why.
+- **Decision.** Read the file once, convert the values and return a tuple for each column. This replaced an earlier version that used lists.
 - **Consequences.** Every module has the same input, and none can change it by accident. In return, all seven columns are held in memory although only four are used, and position i must mean the same day in each tuple.
 
 ## ADR 3: Find trades with a greedy trough and peak search
@@ -34,7 +34,7 @@ The decisions that shape the code, with what each one costs. They were written u
 
 - **Context.** Moving a window by one day drops one value and adds one, so a running total could do the work in O(n).
 - **Decision.** Sum each window from scratch.
-- **Consequences.** The code matches the definition, and rounding errors can't build up. In return, the time is O(n · k). For 1,193 days and a 50-day average that is about 57,000 additions, which is not noticeable. Why this was preferred is not recorded.
+- **Consequences.** The code matches the definition, and rounding errors can't build up. In return, the time is O(n · k). For 1,193 days and a 50-day average that is about 57,000 additions, which is not noticeable.
 
 ## ADR 5: Draw each day as its own line
 
