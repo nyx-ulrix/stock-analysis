@@ -1,4 +1,4 @@
-"""
+r"""
 Console entrypoint for the Stock Analysis Toolkit.
 
 How to run:
