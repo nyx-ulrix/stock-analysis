@@ -2,7 +2,7 @@
 
 **A console app that reads daily share prices from a CSV and answers four questions about them.**
 
-[Implementation](docs/implementation.md) · [Architecture](docs/architecture.md) · [Decisions](docs/decisions.md) · [Function reference](docs/reference.md) · [Guide and FAQ](docs/guide.md)
+[**Live demo**](https://stocks.liewjiaen.com) · [Implementation](docs/implementation.md) · [Architecture](docs/architecture.md) · [Decisions](docs/decisions.md) · [Function reference](docs/reference.md) · [Guide and FAQ](docs/guide.md)
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![matplotlib](https://img.shields.io/badge/matplotlib-3.x-11557C)
