@@ -82,6 +82,18 @@ There is no build step. Install matplotlib, edit a module in `Scripts/` and run 
 
 Run the self-check before you commit. To add a fifth analysis, follow [the steps in the architecture guide](architecture.md#adding-an-analysis). Python writes compiled files to `Scripts/__pycache__`, and older ones are still tracked by Git, so leave them out of your commit.
 
+## Browser demo
+
+`demo/` runs the program in a browser with [Pyodide](https://pyodide.org) (Python compiled to WebAssembly). The Python files are used as they are; nothing runs on a server.
+
+| File | What it does |
+| --- | --- |
+| `index.html` | Shows the output and charts, and takes the typed answers |
+| `worker.js` | Loads Pyodide from a CDN, copies in the project's files and runs the menu. `input()` waits for the page, and `plt.show()` sends its chart there |
+| `config.js` | Title, start file, settings and the list of files to load. Add new scripts or datasets here |
+| `serve.py` | Local preview: `python demo/serve.py`, then open the printed address |
+| `nginx.conf` and the root `Dockerfile` | Hosting. The two `Cross-Origin` headers are required; without them the page can't wait for input |
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
